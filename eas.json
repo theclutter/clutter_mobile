@@ -1,0 +1,30 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+    },
+    "apk": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": { "buildType": "app-bundle" },
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
