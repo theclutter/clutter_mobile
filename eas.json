@@ -7,21 +7,21 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://clutterbackend.pxxlspace.cv/api/v1", "EXPO_PUBLIC_WEB_URL": "https://clutter-frontend-web.vercel.app" }
     },
     "preview": {
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://clutterbackend.pxxlspace.cv/api/v1", "EXPO_PUBLIC_WEB_URL": "https://clutter-frontend-web.vercel.app" }
     },
     "apk": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://clutterbackend.pxxlspace.cv/api/v1", "EXPO_PUBLIC_WEB_URL": "https://clutter-frontend-web.vercel.app" }
     },
     "production": {
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.theclutter.ng/api/v1", "EXPO_PUBLIC_WEB_URL": "https://theclutter.ng" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://clutterbackend.pxxlspace.cv/api/v1", "EXPO_PUBLIC_WEB_URL": "https://clutter-frontend-web.vercel.app" }
     }
   },
   "submit": {
