@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Alert, Pressable, View } from "react-native";
 import { errorMessage } from "@/api/client";
 import { useRequestPhoneCode, useVerifyPhone } from "@/api/queries";
 import { useAuth } from "@/auth/session";
@@ -29,6 +29,7 @@ export function PhoneVerify({ onVerified, submitLabel = "Verify and continue" }:
   const [phone, setPhone] = useState(user?.phone?.replace(/^\+234/, "0") ?? "");
   const [code, setCode] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [byEmail, setByEmail] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [devCode, setDevCode] = useState<string | null>(null);
@@ -46,6 +47,11 @@ export function PhoneVerify({ onVerified, submitLabel = "Verify and continue" }:
     try {
       const result = await request.mutateAsync(normalised);
       setSentTo(result.sentTo);
+      setByEmail(result.channel === "email");
+      // While SMS is unavailable the code goes to the account's email, so say where to look.
+      if (result.channel === "email") {
+        Alert.alert("Check your email", `We sent a 6-digit verification code to ${result.sentTo}. It can take a minute to arrive. If you can't find it, check your spam or promotions folder.`, [{ text: "Enter code" }]);
+      }
       setDevCode(result.devCode ?? null);
       setCode("");
       setCooldown(RESEND_SECONDS);
@@ -100,7 +106,7 @@ export function PhoneVerify({ onVerified, submitLabel = "Verify and continue" }:
         <>
           <View style={{ gap: spacing.sm }}>
             <Text variant="subheading">Enter the 6-digit code</Text>
-            <Text variant="caption">Sent to {sentTo}. It expires in 10 minutes.</Text>
+            <Text variant="caption">{byEmail ? `Emailed to ${sentTo}. Check your spam folder if you can't see it. It expires in 10 minutes.` : `Sent to ${sentTo}. It expires in 10 minutes.`}</Text>
           </View>
           <OtpInput value={code} onChange={setCode} autoFocus error={Boolean(error)} />
           <View style={{ flexDirection: "row", justifyContent: "center" }}>

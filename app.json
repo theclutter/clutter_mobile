@@ -26,7 +26,8 @@
         "backgroundColor": "#103B28"
       },
       "permissions": [
-        "android.permission.CAMERA"
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -71,8 +72,15 @@
     },
     "extra": {
       "router": {
-        "origin": false
+        "origin": false,
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "64b673fb-c301-45a0-b603-ca4d64ffbbce"
       }
-    }
+    },
+    "owner": "reverb12"
   }
 }

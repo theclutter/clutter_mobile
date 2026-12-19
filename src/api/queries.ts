@@ -230,7 +230,7 @@ export function useRemoveAvatar() {
 }
 
 export const useRequestPhoneCode = () =>
-  useMutation({ mutationFn: (phone: string) => post<{ sentTo: string; expiresInSeconds: number; devCode?: string }>("/me/phone/request-code", { phone }) });
+  useMutation({ mutationFn: (phone: string) => post<{ channel?: "sms" | "email"; sentTo: string; expiresInSeconds: number; devCode?: string }>("/me/phone/request-code", { phone }) });
 
 export function useVerifyPhone() {
   const client = useQueryClient();

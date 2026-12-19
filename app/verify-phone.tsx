@@ -21,7 +21,7 @@ export default function VerifyPhone() {
       <Header />
       <View style={{ gap: spacing.xs }}>
         <Text variant="hero">{user?.phoneVerified ? "Change phone number" : "Verify your phone"}</Text>
-        <Text variant="caption">{REASONS[reason ?? ""] ?? "We'll text you a 6-digit code. Your number is never shown publicly; buyers only get it when they tap Contact."}</Text>
+        <Text variant="caption">{REASONS[reason ?? ""] ?? "We'll send you a 6-digit code to confirm it. Your number is never shown publicly; buyers only get it when they tap Contact."}</Text>
       </View>
       {user?.phoneVerified ? <Notice tone="success" icon="checkmark-circle" title={`Verified: ${user.phone}`} body="To use a different number, enter it below." /> : null}
       <PhoneVerify
